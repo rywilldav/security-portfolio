@@ -33,4 +33,7 @@ The description for the rule states:
 
 ![Screenshot of a network security group's inbound security rules](images/figure02.png)
 
-### Hop 03 The Route — 
+### Hop 03 The Route — Where do the packets go?
+Next, I took a look at the route table inside the subnet, called **rt-lab-workload**. I discovered a user-defined route (UDR) with an address range of 0.0.0.0/0 pointed at a virtual appliance. This means that any destination IP coming out of the subnet is forced through the appliance. If the traffic makes it through the appliance, it has a next hop IP of <u>10.60.100.4</u>.
+
+![Screenshot of a subnet's route table overview](images/figure03.png)
