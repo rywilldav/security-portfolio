@@ -38,11 +38,19 @@ Next, I took a look at the route table inside the subnet, called **rt-lab-worklo
 
 ![Screenshot of a subnet's route table overview](images/figure03.png)
 
-### Hop 04 The Private Endpoint — How to reach the storage account?
+### Hop 04 The Private Endpoint — How to reach the storage account with public access disabled?
 I found it odd that traffic was reaching the storage account without ever going through the virtual appliance, so my next step was to take a deeper look at the storage account itself, named **stmadhatlabschap5**. I noticed the storage account had public network access disabled with a private endpoint configured, named **pe-lab-storage**. 
 
-The private endpoint's IP address range is only one address: <u>10.60.1.62</u>, which gives it a network prefix of /32. Azure prioritizes routes (UDR, BGP, system defaults) by giving the destination address with the longest network prefix top priority. Since our UDR had a prefix of /0, the /32 private endpoint always takes precedence.
-
-This is the reason why our UDR is being ignored and all storage-bound traffic completely bypasses our appliance filter.
 
 ![Screenshot of a private endpoint configuration for a storage account](images/figure04.png)
+
+### Hop 05 The Name — How did the app find the private address?
+Lastly, since the storage account was configured with a private endpoint, it receives a private DNS zone that is linked to our Vnet. The job of a private DNS zone is to respond with the storage account's privatelink name, which returns the private address I discovered earlier: <u>10.60.1.62</u>. That single address causes the private endpoint's system route to fire; thus bypassing our virtual appliance inspection.
+
+![Screenshot of a private DNS zone recordset](images/figure05.png)
+
+## The Answer
+After investigating each hop from the subnet to the storage account, I discovered that because the storage account had a private endpoint configured to a single IP address. A single IP address yields a higher network prefix than the user-defined route (UDR) with an IP range of 0.0.0.0/0, thus giving it's route the higher priority. That higher priority allowed traffic from the subnet to the storage account to bypass the rules set in place to send traffic to the virtual appliance for inspection.
+
+## Security Considerations
+While the storage account has public network access disabled, the current configuration still allows outbound traffic from snet-workload to bypass the virtual appliance that is responsible for inspecting packets. Was it the network team's intention to bypass inspection? If not, I would suggest looping them into this ticket thread.
