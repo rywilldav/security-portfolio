@@ -34,6 +34,15 @@ The description for the rule states:
 ![Screenshot of a network security group's inbound security rules](images/figure02.png)
 
 ### Hop 03 The Route — Where do the packets go?
-Next, I took a look at the route table inside the subnet, called **rt-lab-workload**. I discovered a user-defined route (UDR) with an address range of 0.0.0.0/0 pointed at a virtual appliance. This means that any destination IP coming out of the subnet is forced through the appliance. If the traffic makes it through the appliance, it has a next hop IP of <u>10.60.100.4</u>.
+Next, I took a look at the route table inside the subnet, called **rt-lab-workload**. I discovered a user-defined route (UDR) with an address range of 0.0.0.0/0 pointed at a virtual appliance. This rule is common practice and is called 'force tunneling'. It means that any destination IP coming out of the subnet is forced through the appliance for inspection. If the traffic makes it through the appliance, it has a next hop IP of <u>10.60.100.4</u>.
 
 ![Screenshot of a subnet's route table overview](images/figure03.png)
+
+### Hop 04 The Private Endpoint — How to reach the storage account?
+I found it odd that traffic was reaching the storage account without ever going through the virtual appliance, so my next step was to take a deeper look at the storage account itself, named **stmadhatlabschap5**. I noticed the storage account had public network access disabled with a private endpoint configured, named **pe-lab-storage**. 
+
+The private endpoint's IP address range is only one address: <u>10.60.1.62</u>, which gives it a network prefix of /32. Azure prioritizes routes (UDR, BGP, system defaults) by giving the destination address with the longest network prefix top priority. Since our UDR had a prefix of /0, the /32 private endpoint always takes precedence.
+
+This is the reason why our UDR is being ignored and all storage-bound traffic completely bypasses our appliance filter.
+
+![Screenshot of a private endpoint configuration for a storage account](images/figure04.png)
