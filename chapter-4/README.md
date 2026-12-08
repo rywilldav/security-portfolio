@@ -13,7 +13,7 @@ I compared this particular deployment to the compute stack of our production bas
 ## 2. Scope & Methodology
 **Environment:** Mad Hat Labs - a live Azure training tenant<br>
 **Access:** Reader access to the production resource group<br>
-**Tools**: Azure Portal, 
+**Tools**: Azure Portal
 
 ### <em>The Review Route</em>
 
