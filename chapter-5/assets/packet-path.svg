@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="100%" height="100%" role="img" aria-label="Packet Path Five-Hop Azure Network Diagram">
+  <defs>
+    <style>
+      .outer-bg { fill: #0a0c10; }
+      .outer-border { stroke: #1c2433; stroke-width: 1.5; fill: none; }
+      .card-bg { fill: #0d1117; }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      .header-text {
+        fill: #38bdf8;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+      }
+      .title-green { fill: #3fb950; font-size: 12px; font-weight: 700; }
+      .title-blue { fill: #58a6ff; font-size: 12px; font-weight: 700; }
+      .title-orange { fill: #ffa657; font-size: 12px; font-weight: 700; }
+      .title-red { fill: #ff7b72; font-size: 12px; font-weight: 700; }
+      .title-purple { fill: #d2a8ff; font-size: 12px; font-weight: 700; }
+      .body-text {
+        fill: #8b949e;
+        font-size: 11px;
+        font-weight: 400;
+      }
+      .footer-text {
+        fill: #6e7681;
+        font-size: 11.5px;
+        font-weight: 400;
+        letter-spacing: 0.4px;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="2" y="2" width="876" height="276" rx="4" class="outer-bg" />
+  <rect x="2" y="2" width="876" height="276" rx="4" class="outer-border" />
+
+  
+  <text x="24" y="34" class="mono header-text">[ PACKET PATH ]</text>
+
+  
+  <rect x="24" y="52" width="156" height="184" rx="4" class="card-bg" stroke="#235733" stroke-width="1.2" />
+  <text x="36" y="76" class="mono title-green">1. THE VNET</text>
+  <text x="36" y="98" class="mono body-text">Where the workload</text>
+  <text x="36" y="114" class="mono body-text">lives. Find the</text>
+  <text x="36" y="130" class="mono body-text">subnet and its slice</text>
+  <text x="36" y="146" class="mono body-text">of the address</text>
+  <text x="36" y="162" class="mono body-text">space.</text>
+
+  
+  <rect x="192" y="52" width="156" height="184" rx="4" class="card-bg" stroke="#294873" stroke-width="1.2" />
+  <text x="204" y="76" class="mono title-blue">2. THE NSG</text>
+  <text x="204" y="98" class="mono body-text">The filter at the</text>
+  <text x="204" y="114" class="mono body-text">subnet edge. Who is</text>
+  <text x="204" y="130" class="mono body-text">actually allowed in?</text>
+
+  
+  <rect x="360" y="52" width="156" height="184" rx="4" class="card-bg" stroke="#6e4726" stroke-width="1.2" />
+  <text x="372" y="76" class="mono title-orange">3. THE ROUTE</text>
+  <text x="372" y="98" class="mono body-text">Where the route</text>
+  <text x="372" y="114" class="mono body-text">table says packets</text>
+  <text x="372" y="130" class="mono body-text">go next. And why</text>
+  <text x="372" y="146" class="mono body-text">yours ignores it.</text>
+
+  
+  <rect x="528" y="52" width="156" height="184" rx="4" class="card-bg" stroke="#6e2e30" stroke-width="1.2" />
+  <text x="540" y="76" class="mono title-red">4. THE PRIVATE</text>
+  <text x="540" y="92" class="mono title-red">ENDPOINT</text>
+  <text x="540" y="114" class="mono body-text">The bridge that</text>
+  <text x="540" y="130" class="mono body-text">pulls the PaaS</text>
+  <text x="540" y="146" class="mono body-text">service into the</text>
+  <text x="540" y="162" class="mono body-text">VNet. It has an</text>
+  <text x="540" y="178" class="mono body-text">address.</text>
+
+  
+  <rect x="696" y="52" width="156" height="184" rx="4" class="card-bg" stroke="#533d73" stroke-width="1.2" />
+  <text x="708" y="76" class="mono title-purple">5. THE NAME</text>
+  <text x="708" y="98" class="mono body-text">The app never typed</text>
+  <text x="708" y="114" class="mono body-text">an IP. Find the DNS</text>
+  <text x="708" y="130" class="mono body-text">record that did the</text>
+  <text x="708" y="146" class="mono body-text">work.</text>
+
+</svg>
