@@ -18,6 +18,8 @@ One of the developers wanted an outline on how their app reaches their customer'
 **Redundancy**: Geo-Zone Redundant Storage<br>
 **Endpoint**: stmadhatlabchap6.blob.core.windows.net
 
+**Configuration Positives**: The storage account has great redundancy using GZRS while utilizing Microsoft's recommended type of <u>StorageV2</u>.
+
 ![Screenshot of a storage account's JSON overview dashboard.](images/figure01.png)
 <em>Figure 01 - Redacted overview of JSON properties applied to storage account, stmadhatlabchap6.</em>
 
