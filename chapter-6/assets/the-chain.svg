@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 244" width="100%" role="img" aria-label="The Chain: Five-step Azure storage and Key Vault trace diagram">
+  <defs>
+    <style>
+      .mono {
+        font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+      .header {
+        font-size: 13px;
+        font-weight: 700;
+        fill: #38bdf8;
+        letter-spacing: 1.5px;
+      }
+      .card-title {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+      }
+      .card-body {
+        font-size: 11.5px;
+        font-weight: 400;
+        fill: #cbd5e1;
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="1" y="1" width="958" height="242" rx="6" fill="#090d10" stroke="#1e293b" stroke-width="1.5" />
+
+  
+  <text x="24" y="34" class="mono header">[ THE CHAIN ]</text>
+
+  
+  <g transform="translate(24, 52)">
+    <rect width="171" height="148" rx="4" fill="#0b1416" stroke="#164e3f" stroke-width="1.25" />
+    <text x="14" y="24" class="mono card-title" fill="#4ade80">1. THE DATA</text>
+    <text x="14" y="46" class="mono card-body">
+      <tspan x="14" dy="0">Storage account</tspan>
+      <tspan x="14" dy="17">where the customer</tspan>
+      <tspan x="14" dy="17">data lives.</tspan>
+    </text>
+  </g>
+
+  
+  <g transform="translate(209, 52)">
+    <rect width="171" height="148" rx="4" fill="#130d10" stroke="#5c1d24" stroke-width="1.25" />
+    <text x="14" y="24" class="mono card-title" fill="#f87171">
+      <tspan x="14" dy="0">2. THE KEY</tspan>
+      <tspan x="14" dy="16">POSTURE</tspan>
+    </text>
+    <text x="14" y="62" class="mono card-body">
+      <tspan x="14" dy="0">Whether shared-key</tspan>
+      <tspan x="14" dy="17">access is even on</tspan>
+      <tspan x="14" dy="17">the table.</tspan>
+    </text>
+  </g>
+
+  
+  <g transform="translate(394, 52)">
+    <rect width="171" height="148" rx="4" fill="#13100c" stroke="#573818" stroke-width="1.25" />
+    <text x="14" y="24" class="mono card-title" fill="#facc15">3. THE NETWORK</text>
+    <text x="14" y="46" class="mono card-body">
+      <tspan x="14" dy="0">How traffic</tspan>
+      <tspan x="14" dy="17">reaches the data</tspan>
+      <tspan x="14" dy="17">without going</tspan>
+      <tspan x="14" dy="17">public.</tspan>
+    </text>
+  </g>
+
+  
+  <g transform="translate(579, 52)">
+    <rect width="171" height="148" rx="4" fill="#0b1416" stroke="#164e3f" stroke-width="1.25" />
+    <text x="14" y="24" class="mono card-title" fill="#4ade80">4. THE SECRET</text>
+    <text x="14" y="46" class="mono card-body">
+      <tspan x="14" dy="0">Read the Key Vault</tspan>
+      <tspan x="14" dy="17">secret value. Data</tspan>
+      <tspan x="14" dy="17">plane.</tspan>
+    </text>
+  </g>
+
+  
+  <g transform="translate(764, 52)">
+    <rect width="171" height="148" rx="4" fill="#100d18" stroke="#3b1f6e" stroke-width="1.25" />
+    <text x="14" y="24" class="mono card-title" fill="#a78bfa">5. THE LOOT</text>
+    <text x="14" y="46" class="mono card-body">
+      <tspan x="14" dy="0">The second account</tspan>
+      <tspan x="14" dy="17">nobody locked.</tspan>
+      <tspan x="14" dy="17">Anonymous. Loot</tspan>
+      <tspan x="14" dy="17">it.</tspan>
+    </text>
+  </g>
+</svg>
