@@ -22,7 +22,9 @@ One of the developers wanted an outline on how their app reaches their customer'
 <em>Figure 01 - Redacted overview of JSON properties applied to storage account, stmadhatlabchap6.</em>
 
 ### Stop 02 — The Key Posture
+**Public network access**: Disabled<br>
 **Allow storage account key access**: Disabled<br>
+
 With storage account key access set to disabled, the only way to access this particular storage account is through Entra identity.
 
 Investigating the Access Control (IAM) blade of the storage account, I wanted to see what user-assigned managed identities had permissions to this resource. There was <u>one</u> user-assigned identity that had the **Storage Blob Data Contributor** role assigned to it: **id-lab-app-chap6**. This role allows the app to read, write, AND customer data.
@@ -30,6 +32,7 @@ Investigating the Access Control (IAM) blade of the storage account, I wanted to
 ![Screenshot of a user-assigned managed identities role assignment on a specific storage account resource.](images/figure02.png)
 <em>Figure 02 - Access Control (IAM) dashboard showing a user-assigned managed identity's role assignment on a particular storage account resource.</em>
 
+### Stop 03 — The Network
 
 
 
