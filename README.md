@@ -15,7 +15,7 @@ Contact: rywilldav@gmail.com · [LinkedIn](https://www.linkedin.com/in/rywilldav
 | 3 | Privilege Audit | RBAC and least privilege | [Write-up 3](https://github.com/rywilldav/security-portfolio/blob/main/chapter-3/README.md) |
 | 4 | Spin Up and Lock Down | Compute attack surface | [Write-up 4](https://github.com/rywilldav/security-portfolio/blob/main/chapter-4/README.md) |
 | 5 | Network the Operative | Network segmentation | [Write-up 5](https://github.com/rywilldav/security-portfolio/blob/main/chapter-5/README.md) |
-| 6 | Bucket Looting | Storage exposure hunting | coming, week 6 |
+| 6 | Bucket Looting | Storage exposure hunting | [Write-up 6](https://github.com/rywilldav/security-portfolio/blob/main/chapter-6/README.md) |
 | 7 | Find the Anomaly | Log analysis and KQL | coming, week 7 |
 | 8 | Hunt the Threat | SIEM operations (Sentinel) | coming, week 8 |
 | 9 | Score the Tenant | Cloud security posture | coming, week 9 |
