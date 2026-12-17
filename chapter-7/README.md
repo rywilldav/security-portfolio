@@ -59,4 +59,11 @@ LabSigninLogs_CL
 <em>Figure 03 - Redacted screenshot of a KQL query against a specific user's sign-in results in a custom sign-in log.</em>
 
 Projecting the ResultType_d for this UPN showed many 50126 events, which is the code for InvalidUserNameOrPassword. However, a result type of 0 indicates a **successful sign-in event**. Uh-oh!
-<!-- ## 4.  -->
+
+
+## 4. The Gap
+### Step 03 — Gap Check
+
+Now that I've confirmed a successful sign-in attempt from our suspicious user, my next question is: **what resources did this user have access to?**
+
+
