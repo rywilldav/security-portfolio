@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" width="100%" height="auto">
+  <defs>
+    <style>
+      .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; }
+      .header-text { fill: #60a5fa; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; }
+      .step-title { font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+      .step-body { fill: #9ca3af; font-size: 11.5px; }
+      .footer-text { fill: #6b7280; font-size: 11px; text-anchor: middle; }
+    </style>
+  </defs>
+
+  
+  <rect x="0" y="0" width="920" height="260" rx="8" fill="#0d1117" stroke="#21262d" stroke-width="1" />
+
+  
+  <text x="28" y="34" class="mono header-text">[ HUNT ROADMAP ]</text>
+
+  
+  <rect x="28" y="48" width="864" height="168" rx="4" fill="#161b22" fill-opacity="0.4" stroke="#30363d" stroke-width="1" stroke-dasharray="4 4" />
+
+  
+  <g transform="translate(42, 64)">
+    <rect width="160" height="136" rx="4" fill="#0d1117" stroke="#166534" stroke-width="1.2" />
+    <text x="14" y="26" class="mono step-title" fill="#4ade80">1. ORIENT</text>
+    <text x="14" y="54" class="mono step-body">Open the</text>
+    <text x="14" y="72" class="mono step-body">workspace. Find</text>
+    <text x="14" y="90" class="mono step-body">the planted</text>
+    <text x="14" y="108" class="mono step-body">hunt-start tag.</text>
+  </g>
+
+  
+  <g transform="translate(211, 64)">
+    <rect width="160" height="136" rx="4" fill="#0d1117" stroke="#166534" stroke-width="1.2" />
+    <text x="14" y="26" class="mono step-title" fill="#4ade80">2. KQL HUNT</text>
+    <text x="14" y="54" class="mono step-body">Write the query</text>
+    <text x="14" y="72" class="mono step-body">that surfaces</text>
+    <text x="14" y="90" class="mono step-body">the outlier.</text>
+  </g>
+
+  
+  <g transform="translate(380, 64)">
+    <rect width="160" height="136" rx="4" fill="#0d1117" stroke="#991b1b" stroke-width="1.2" />
+    <text x="14" y="26" class="mono step-title" fill="#f87171">3. GAP CHECK</text>
+    <text x="14" y="54" class="mono step-body">Find the</text>
+    <text x="14" y="72" class="mono step-body">resource that</text>
+    <text x="14" y="90" class="mono step-body">should be</text>
+    <text x="14" y="108" class="mono step-body">logging and</text>
+    <text x="14" y="126" class="mono step-body">isn't.</text>
+  </g>
+
+  
+  <g transform="translate(549, 64)">
+    <rect width="160" height="136" rx="4" fill="#0d1117" stroke="#991b1b" stroke-width="1.2" />
+    <text x="14" y="26" class="mono step-title" fill="#f87171">4. ALERT GAP</text>
+    <text x="14" y="54" class="mono step-body">Identify the</text>
+    <text x="14" y="72" class="mono step-body">alert that</text>
+    <text x="14" y="90" class="mono step-body">should have</text>
+    <text x="14" y="108" class="mono step-body">fired but</text>
+    <text x="14" y="126" class="mono step-body">didn't.</text>
+  </g>
+
+  
+  <g transform="translate(718, 64)">
+    <rect width="160" height="136" rx="4" fill="#0d1117" stroke="#30363d" stroke-width="1.2" />
+    <text x="14" y="26" class="mono step-title" fill="#9ca3af">5. REPORT</text>
+    <text x="14" y="54" class="mono step-body">Sign off on the</text>
+    <text x="14" y="72" class="mono step-body">monitoring</text>
+    <text x="14" y="90" class="mono step-body">audit.</text>
+  </g>
+
+  
+</svg>
