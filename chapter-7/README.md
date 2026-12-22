@@ -25,7 +25,7 @@ search "SOC-1058"
 The search surfaced a handoff record left by the night-shift inside a table I would have not otherwise thought to open, **LabShiftHandoff_CL**. The CaseNote_s column I have left redacted in this case.
 
 ### Step 02 — KQL Hunting
-After discovering the custom log table from the night shift, I took a look at the other custom log tabes within this workspace. There is another log table with around a weeks worth of sign-in data, called **LabSigninLogs_CL**.
+After discovering the custom log table from the night shift, I took a look at the other custom log tables within this workspace. There is another log table with around a weeks worth of sign-in data, called **LabSigninLogs_CL**.
 
 I ran a KQL query that was within the time frame of this suspicious activity that returned the number of failed sign-ins by the top 10 resulting UPNs (user principal names).
 
@@ -66,4 +66,42 @@ Projecting the ResultType_d for this UPN showed many 50126 events, which is the 
 
 Now that I've confirmed a successful sign-in attempt from our suspicious user, my next question is: **what resources did this user have access to?**
 
+My first resource of which to investigate logs is the local storage account, **stmadhatlabchap7**. Opening up the Diagnostic settings blade, I discovered that all elements of this storage account (blob, queue, table, file) have their Diagnostics status set to <u>Disabled</u>. This means that someone has turned this setting off. It is also a recognized defense-evasion technique **[MITRE ATT&CK T1685: Defense Impairment](https://attack.mitre.org/techniques/T1685/002/)**.
 
+Fortunately for me, disabling logging is a management operation, which left logs. Oh, the irony!
+
+Since our current resource group has a log analytics workspace (LAW), we can query for log ingestions from AzureActivity. I ran a short query to the AzureActivity table to find all operations ending in 'diagnosticsettings/delete'.
+
+### Query:
+```kusto
+AzureActivity 
+| where TimeGenerated > ago(730d)
+| where OperationNameValue endswith "diagnosticsettings/delete"
+```
+
+![Screenshot of a KQL query to AzureActivity looking for diagnostic setting deletion records.](images/figure04.png)
+<em>Figure 04 - Redacted screenshot of a KQL query to AzureActivity looking for diagnostic setting deletion records.</em>
+
+The above query yielded two records showing when storage diagnostic settings were turned off. This means that the security team has lost all logs regarding this storage account, leaving a lack of visibility on:
+- Silent Exfiltration
+- Data Tampering
+- Source IP Addresses
+- Authentication Abuse
+
+### Step 04 — Alert Gap
+
+Initially, we queried the LabSigninLogs_CL table and was able to find several records of a failed sign-in, followed once by a successful sign-in, but no one from the team got alerted. Why?
+
+I opened the Alerts blade on the RG (rg-madhat-lab-chap7) and looked at the 'Alert rules'. There was one rule in there, called **alert-failed-signins**.
+
+Looking at the query for the rule, I noticed the bit that set the threshold that would fire the alert. The rule is only set to fire when a SINGLE user exceeds <em>500</em> failed sign-ins. No wonder the team never got notified.
+
+![Screenshot of a KQL query inside an alert rule set to fire when a certain threshold of failed sign-ins occurs.](images/figure05.png)
+<em>Figure 06 - Redacted screenshot of a KQL query inside an alert rule set to fire when a certain threshold of failed sign-ins occurs.</em>
+
+If you recall, our suspicious user ended up with 60 records of failed sign-ins, which is a lot, but still not enough to trigger the alert rule.
+
+Had the rule had a threshold of 50 instead of 500, this alert would have fired. As seen below:
+
+![Screenshot of a KQL query inside an alert rule yielding records of 50 or more failed sign-ins from a single user.](images/figure06.png)
+<em>Figure 06 - Redacted screenshot of a KQL query inside an alert rule yielding records of 50 or more failed sign-ins from a single user.</em>
