@@ -16,7 +16,7 @@ Contact: rywilldav@gmail.com · [LinkedIn](https://www.linkedin.com/in/rywilldav
 | 4 | Spin Up and Lock Down | Compute attack surface | [Write-up 4](https://github.com/rywilldav/security-portfolio/blob/main/chapter-4/README.md) |
 | 5 | Network the Operative | Network segmentation | [Write-up 5](https://github.com/rywilldav/security-portfolio/blob/main/chapter-5/README.md) |
 | 6 | Bucket Looting | Storage exposure hunting | [Write-up 6](https://github.com/rywilldav/security-portfolio/blob/main/chapter-6/README.md) |
-| 7 | Find the Anomaly | Log analysis and KQL | coming, week 7 |
+| 7 | Find the Anomaly | Log analysis and KQL | [Write-up 7](https://github.com/rywilldav/security-portfolio/blob/main/chapter-7/README.md) |
 | 8 | Hunt the Threat | SIEM operations (Sentinel) | coming, week 8 |
 | 9 | Score the Tenant | Cloud security posture | coming, week 9 |
 | 10 | The Breach (capstone) | Full incident investigation | coming, week 10 |
