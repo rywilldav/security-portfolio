@@ -105,3 +105,12 @@ Had the rule had a threshold of 50 instead of 500, this alert would have fired. 
 
 ![Screenshot of a KQL query inside an alert rule yielding records of 50 or more failed sign-ins from a single user.](images/figure06.png)
 <em>Figure 06 - Redacted screenshot of a KQL query inside an alert rule yielding records of 50 or more failed sign-ins from a single user.</em>
+
+## 5. Remediations
+1. Re-enable the diagnostic settings so that logging can occur. Important to note that this does NOT retroactively recover missing logs.
+2. Enforce logging by adding an assignment to all storage accounts in Azure Policy. If a diagnostic setting is missing, have Azure Policy trigger a 'non-compliant' alert.
+3. Add an activity log alert for diagnostic-setting deletes, since this proved to be of high priority in this ticket.
+4. Narrow down the scope and threshold of all sign-in alerts to ensure all control-plane rules trigger when suspicious activity occurs.
+
+## 6. The Sign-Off
+My general query of a ticket led me from orienting myself in an unfamiliar environment to discovering an attacker's successful sign-in and evasion technique due to gaps in this environment's alert rules.
